@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVOS - Fast Food Menu</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <header class="header">
+        <div class="container navbar">
+            <div class="logo">
+                <i class="fa-solid fa-burger"></i> EVOS
+            </div>
+            <nav class="nav-links">
+                <a href="#menu" class="nav-link active">Menyu</a>
+                <a href="#aksiyalar" class="nav-link">Aksiyalar</a>
+                <a href="#filiallar" class="nav-link">Filiallar</a>
+                <a href="#aloqa" class="nav-link">Aloqa</a>
+            </nav>
+            <div class="cart-btn">
+                <i class="fa-solid fa-shopping-cart"></i> Savatcha
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Mazali Fast Food<br><span class="highlight">O'zbekistonda!</span></h1>
+            <p>Sevimli taomlaringizni onlayn buyurtma qiling va tezkor yetkazib berish xizmatidan bahramand bo'ling.</p>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <main id="menu" class="container menu-section">
+        <div class="section-header">
+            <h2>Ommabop Mahsulotlar</h2>
+        </div>
+        <div id="product-list" class="product-grid">
+            <!-- Products will be injected here via JavaScript -->
+        </div>
+    </main>
+
+    <!-- Additional Sections -->
+    <section id="aksiyalar" class="container info-section">
+        <div class="section-header">
+            <h2>Aksiyalar va Yangiliklar</h2>
+        </div>
+        <div class="info-content">
+            <div class="promo-card">
+                <h3><i class="fa-solid fa-gift"></i> 2+1 Aksiya!</h3>
+                <p>Ikkita klassik burger xarid qiling va uchinchisini bepul oling. Shoshiling, vaqt chegaralangan!</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="filiallar" class="container info-section">
+        <div class="section-header">
+            <h2>Filiallar</h2>
+        </div>
+        <div class="info-content">
+            <p>Toshkent shahri bo'ylab 50 dan ortiq filiallarimiz xizmat ko'rsatmoqda. O'zingizga eng yaqinini toping.
+            </p>
+        </div>
+    </section>
+
+    <section id="aloqa" class="container info-section">
+        <div class="section-header">
+            <h2>Biz bilan aloqa</h2>
+        </div>
+        <div class="info-content">
+            <p><i class="fa-solid fa-phone"></i> Aloqa markazi: <strong>+998 71 200 45 45</strong></p>
+            <p><i class="fa-solid fa-envelope"></i> Email: info@evosclone.uz</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 EVOS Clone. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="modal-header">
+                <h3>Buyurtmani rasmiylashtirish</h3>
+                <p id="modal-product-name" class="modal-subtitle">Mahsulot nomi</p>
+            </div>
+
+            <form id="checkout-form">
+                <div class="form-group">
+                    <label>To'lov usulini tanlang:</label>
+                    <div class="payment-options">
+                        <label class="payment-option">
+                            <input type="radio" name="payment_method" value="cash" checked>
+                            <div class="payment-card">
+                                <i class="fa-solid fa-money-bill-wave"></i>
+                                <span>Naqd pul</span>
+                            </div>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment_method" value="card">
+                            <div class="payment-card">
+                                <i class="fa-solid fa-credit-card"></i>
+                                <span>Karta orqali</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Hidden Card Details Section -->
+                <div id="card-details" class="card-details hidden">
+                    <h4>Karta ma'lumotlari</h4>
+                    <div class="form-group">
+                        <label for="card-number">Karta raqami</label>
+                        <input type="text" id="card-number" placeholder="8600 0000 0000 0000" maxlength="19">
+                    </div>
+                    <div class="form-group">
+                        <label for="card-expiry">Amal qilish muddati</label>
+                        <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5">
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <p class="total-price">Jami: <span id="modal-product-price">0</span> so'm</p>
+                    <button type="submit" class="submit-btn">Buyurtma berish</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Address Modal -->
+    <div id="address-modal" class="modal">
+        <div class="modal-content address-modal-content">
+            <span class="close-btn address-close-btn">&times;</span>
+            <div class="modal-header">
+                <h3 style="font-size: 1.8rem; margin-bottom: 20px;">Yetkazish manzili</h3>
+            </div>
+
+            <form id="address-form">
+                <div class="form-group">
+                    <input type="text" class="custom-input" placeholder="Manzil" required>
+                </div>
+
+                <div class="address-grid">
+                    <input type="text" class="custom-input" placeholder="Uy/ofis">
+                    <input type="text" class="custom-input" placeholder="Domofon">
+                    <input type="text" class="custom-input" placeholder="Kirish">
+                    <input type="text" class="custom-input" placeholder="Qavat">
+                </div>
+
+                <div class="form-group" style="margin-top: 16px;">
+                    <input type="text" class="custom-input" placeholder="Izoh">
+                </div>
+
+                <div class="map-container"
+                    style="margin: 20px 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-color);">
+                    <!-- Yandex Map iframe for Tashkent -->
+                    <iframe
+                        src="https://yandex.com/map-widget/v1/?um=constructor%3A7a1b02657d25e0e0a5e8b4e7cb8a9949bd51a1e0b12e3b216960cf5f1444d32a&amp;source=constructor"
+                        width="100%" height="300" frameborder="0"></iframe>
+                </div>
+
+                <button type="submit" class="submit-btn full-width bg-green"
+                    style="width: 100%; background-color: #0b724c; border-radius: 6px; padding: 14px; font-size: 1.1rem;">Saqlash</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
